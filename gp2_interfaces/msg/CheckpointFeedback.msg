@@ -1,0 +1,4 @@
+std_msgs/Header header
+uint32 checkpoint_id
+float32 distance_left_m
+float32 heading_error_rad
