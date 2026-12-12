@@ -68,6 +68,30 @@ max_angular_rps 1.0, distance_tolerance_m 0.04, yaw_tolerance_rad 0.025.
 The checkpoint frames node reads the checkpoint parameters
 and publishes four static transforms relative to the odom frame.
 
+### R6: mission_node
+This runs the patrols one checkpoint at a time. The code also makes sure to never block the checkpoint and when told to perform a call back it will run every step. The thresholds and kinds for this node were set in config/params_gazebo.yaml.
+-Things subscribed: patrol_status, checkpoint_result, scan, and logical_camera.
+-Things published: checkpoint_goal, cancel_goal, and inspection report.
+On a given patrol, it starts paused and then when resumed, it will send the goal for the current checkpoint. When a goal ends, the node will average the lidar ranges in a straight cone and then calculate the results. A door is determined as closed if the given average is at most doorway_distance_m added with door_tolerance_m. If this is not the case then the door is determined to be open. 
+
+The values used in Gazebo are as followed:
+- doorway_distance_m is 1.55 for the two doors
+- door_tolerance_m is 0.4
+- blocked_range_m is 1.0
+- cone_half_angle_deg is 10.0
+- scan_forward_angle_rad is 3.14159265
+These values were measured:
+- door is 1.5 m
+- open door is 6.6 m
+- blocked room is 0.6 m
+- clear room is 12.0 m
+
+### R10: Object Detection
+Each decision is ran. mission_node will read the latest image of the camera and will skip each wall, pad, door, floor. Every other model moved towards in frame is added to the inspection report. If an image is older than 1.0s (the value of camera_max_age_s) then it is not used.
+
+### R9: File Launch
+The file gp2_launch.py will launch gazebo with the ROSbot and camera through gp2_bringup. The five nodes associated with gp2_patrol along with params_gazebo.yaml are also launched. Run_demo.sh runs one world without the window and will also the long in evidence/demo.log.
+
 ## Build Instructions
 
 From the workspace root:
@@ -96,8 +120,3 @@ Gazebo YAML configuration.
 - evidence/gazebo_swapped_world.log: The new world with doors open.
 - evidence/demo.log: The patrol of the world with the demo.sh running.
 - All clean builds -Wall_Wextra printed no warnings.
-
-## Remaining Team Documentation
-
-The controller, mission, launch instructions, integrated demo,
-evidence and contributions will be documented after integration.
