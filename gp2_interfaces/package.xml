@@ -6,8 +6,8 @@
   <description>Interfaces of GP2 Patrol and Inspect in Gazebo: messages.</description>
   <!-- TODO: replace these three lines with each team member's name and email. -->
   <maintainer email="mphilip4@umd.edu">Melvin Philip</maintainer>
-  <maintainer email="member2@umd.edu">TODO Member 2</maintainer>
-  <maintainer email="member3@umd.edu">TODO Member 3</maintainer>
+  <maintainer email="mmm9b@umd.edu">Mubarek Mohammed</maintainer>
+  <maintainer email="crawla@umd.edu">Austin Crawley</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
