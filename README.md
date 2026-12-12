@@ -90,7 +90,12 @@ The following executables were compiled successfully:
 The four checkpoint transforms were checked against the
 Gazebo YAML configuration.
 
-Part C Testing and Evedence
+## Part C Testing and Evidence
+- evedence/week1_stand_in.log: The group1 stand-in robot. Includes all four decisions, with a pause and resume as well.
+- evidence/gazebo_patrol_world.log: Robot patrols world and looks for objectives above and then results.
+- evidence/gazebo_swapped_world.log: The new world with doors open.
+- evidence/demo.log: The patrol of the world with the demo.sh running.
+- All clean builds -Wall_Wextra printed no warnings.
 
 ## Remaining Team Documentation
 
