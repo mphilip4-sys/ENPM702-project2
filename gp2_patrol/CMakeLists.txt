@@ -43,12 +43,12 @@ add_executable(controller_exe src/controller_main.cpp src/controller_node.cpp)
 ament_target_dependencies(controller_exe rclcpp geometry_msgs nav_msgs
   sensor_msgs std_msgs gp2_interfaces)
 
-# TODO (R6): needs mission_main.cpp, mission_node.cpp and patrol_log_node.cpp.
-# R10 adds the camera: tf2_ros, tf2_geometry_msgs and ros_gz_interfaces.
-# add_executable(mission_exe src/mission_main.cpp src/mission_node.cpp
-#   src/patrol_log_node.cpp)
-# ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
-#   tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
+# R6: mission_node and patrol_log_node. R10 adds the camera: tf2_ros,
+# tf2_geometry_msgs and ros_gz_interfaces.
+add_executable(mission_exe src/mission_main.cpp src/mission_node.cpp
+  src/patrol_log_node.cpp)
+ament_target_dependencies(mission_exe rclcpp geometry_msgs sensor_msgs std_msgs
+  tf2_ros tf2_geometry_msgs ros_gz_interfaces gp2_interfaces)
 
 # TODO (R7): needs checkpoint_frames_main.cpp and checkpoint_frames_node.cpp.
 add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
@@ -56,7 +56,7 @@ add_executable(checkpoint_frames_exe src/checkpoint_frames_main.cpp
 ament_target_dependencies(checkpoint_frames_exe rclcpp geometry_msgs tf2_ros)
 
 # TODO (R3 to R7): uncomment, and delete the executables you have not written yet.
-install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe controller_exe
+install(TARGETS patrol_status_exe operator_exe checkpoint_frames_exe controller_exe mission_exe
   DESTINATION lib/${PROJECT_NAME})
 
 # R2: your YAML files go in config/. R9: your launch file goes in launch/.
