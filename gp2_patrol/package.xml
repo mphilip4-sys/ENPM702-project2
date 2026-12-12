@@ -6,7 +6,7 @@
   <description>GP2 Patrol and Inspect in Gazebo: topics, a controller with a proportional controller, the mission, checkpoint frames and the operator.</description>
   <!-- TODO: replace these three lines with each team member's name and email. -->
   <maintainer email="mphilip4@umd.edu">Melvin Philip</maintainer>
-  <maintainer email="member2@umd.edu">TODO Member 2</maintainer>
+  <maintainer email="mmm9b@umd.edu">Mubarek Mohammed</maintainer>
   <maintainer email="member3@umd.edu">TODO Member 3</maintainer>
   <license>Apache-2.0</license>
 

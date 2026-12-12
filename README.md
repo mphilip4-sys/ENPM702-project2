@@ -14,6 +14,8 @@ ROSbot that travels to four checkpoints and performs inspections.
 ## AI Usage
 
 Melvin Philip - ChatGPT was used to understand node communication,debuuging the code, identify parameter mismatches, and improve code formatting and consistency. It also provided implementation guidance and assistance with terminal commands for building and testing the packages.
+
+Mubarek Mohammed - ChatGPT was used to understand errors while running controller node and ros2 launch gp2 sim file. Initial build found duplicate package names from ENPM702-fall-2026 repo and gp2 repo. I added COLCON_IGNORE file in local ENPM702_fall-2026 to complete the build. During debugging I ran ros2 daemon stop due to executable no found and that crashed my gazebo. Utilized Gemini to troubleshoot the issue. 
 ## Part A Implementation
 
 ### R1: Interfaces
@@ -44,6 +46,7 @@ The patrol status node maintains the paused state of the robot
 and publishes the current status at 2 Hz.
 
 The operator node publishes timed PAUSE and RESUME commands.
+
 
 ### R7: Checkpoint Frames
 
