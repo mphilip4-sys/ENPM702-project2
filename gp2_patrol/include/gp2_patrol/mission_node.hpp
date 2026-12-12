@@ -1,9 +1,3 @@
-/**
- * @file mission_node.hpp
- * @author Austin Crawley (crawla@umd.edu)
- * @brief Declaration of MissionNode, which sends the checkpoint goals and decides each result.
- */
-
 #pragma once
 
 #include <cstddef>
@@ -27,23 +21,36 @@
 
 namespace gp2_patrol {
 
-/**
- * @brief Sends goal 1, 2, ... on checkpoint_goal, one at a time, and reports each checkpoint.
+/** @brief This class is the mission node. It sends the checkpoint goals one at a time and calculates the result.
  *
- * The node sends the next goal only when the result of the last one arrives on
- * checkpoint_result. It never blocks: every step runs in a callback. On a pause it
- * publishes on cancel_goal, and on a resume it sends the same checkpoint again.
- *
- * After each decision it also looks at the logical camera, keeps the models that are
- * objects, and moves their positions to odom with tf2.
- */
+ * The node sends the next goal only if the result of the last one comes in on checkpoint_result.
+ * On a pause it publishes on cancel_goal, and on a resume it sends the same checkpoint again. */
 class MissionNode : public rclcpp::Node {
   public:
-    /**
-     * @brief Declares and reads the parameters, then creates the publishers and subscribers.
-     */
-    MissionNode() : rclcpp::Node{"mission_node"}, buffer_{get_clock()}, listener_{buffer_} {
-        // I declare each parameter with a default, then read what the YAML file gave me.
+    /** * @brief This constructor declares and reads the parameters, then makes the publishers and the subscriptions. */
+    MissionNode()
+        : rclcpp::Node{"mission_node"},
+          goal_publisher_{
+              create_publisher<gp2_interfaces::msg::CheckpointGoal>("checkpoint_goal", 10)},
+          cancel_publisher_{create_publisher<std_msgs::msg::Empty>("cancel_goal", 10)},
+          report_publisher_{
+              create_publisher<gp2_interfaces::msg::InspectionReport>("inspection_report", 10)},
+          status_subscriber_{create_subscription<gp2_interfaces::msg::PatrolStatus>(
+              "patrol_status", 10,
+              std::bind(&MissionNode::on_status, this, std::placeholders::_1))},
+          result_subscriber_{create_subscription<gp2_interfaces::msg::CheckpointResult>(
+              "checkpoint_result", 10,
+              std::bind(&MissionNode::on_result, this, std::placeholders::_1))},
+          scan_subscriber_{create_subscription<sensor_msgs::msg::LaserScan>(
+              "scan", rclcpp::SensorDataQoS{},
+              std::bind(&MissionNode::on_scan, this, std::placeholders::_1))},
+          image_subscriber_{create_subscription<ros_gz_interfaces::msg::LogicalCameraImage>(
+              "logical_camera", rclcpp::SensorDataQoS{},
+              std::bind(&MissionNode::on_image, this, std::placeholders::_1))},
+          transform_buffer_{get_clock()},
+          transform_listener_{transform_buffer_} {
+
+        // I declare each parameter with a default, then I read what the YAML file gave me.
         declare_parameter<std::vector<std::int64_t>>("checkpoint_ids", std::vector<std::int64_t>{});
         declare_parameter<std::vector<std::int64_t>>("kind", std::vector<std::int64_t>{});
         declare_parameter<std::vector<double>>("doorway_distance_m", std::vector<double>{});
@@ -52,13 +59,15 @@ class MissionNode : public rclcpp::Node {
         declare_parameter<double>("blocked_range_m", 1.0);
         declare_parameter<double>("scan_forward_angle_rad", 0.0);
         declare_parameter<double>("camera_max_age_s", 1.0);
-        // The camera also lists walls, floor pads, doors and the robot. A model whose name
-        // starts with one of these is not an object.
+
+        // The camera also lists walls, floor pads, doors and the robot. A model with a name that starts with one of these is not an object.
         declare_parameter<std::vector<std::string>>(
             "ignored_model_prefixes",
             std::vector<std::string>{"wall", "checkpoint_pad", "door", "floor", "patrol_cam",
                                      "rosbot", "logical_camera_rig"});
 
+
+       // I read the parameters that were set in the YAML file.
         checkpoint_ids_ = get_parameter("checkpoint_ids").as_integer_array();
         checkpoint_kinds_ = get_parameter("kind").as_integer_array();
         doorway_distances_in_meters_ = get_parameter("doorway_distance_m").as_double_array();
@@ -69,7 +78,7 @@ class MissionNode : public rclcpp::Node {
         camera_max_age_in_seconds_ = get_parameter("camera_max_age_s").as_double();
         ignored_model_prefixes_ = get_parameter("ignored_model_prefixes").as_string_array();
 
-        // The three lists must describe the same checkpoints, or I cannot patrol.
+        // The three lists must describe the same checkpoints.
         is_configured_ = !checkpoint_ids_.empty() &&
                          checkpoint_kinds_.size() == checkpoint_ids_.size() &&
                          doorway_distances_in_meters_.size() == checkpoint_ids_.size();
@@ -77,102 +86,110 @@ class MissionNode : public rclcpp::Node {
             RCLCPP_ERROR_STREAM(get_logger(), "checkpoint_ids, kind and doorway_distance_m "
                                               "must be lists of the same length");
         }
-
-        goal_publisher_ =
-            create_publisher<gp2_interfaces::msg::CheckpointGoal>("checkpoint_goal", 10);
-        cancel_publisher_ = create_publisher<std_msgs::msg::Empty>("cancel_goal", 10);
-        report_publisher_ =
-            create_publisher<gp2_interfaces::msg::InspectionReport>("inspection_report", 10);
-
-        status_subscriber_ = create_subscription<gp2_interfaces::msg::PatrolStatus>(
-            "patrol_status", 10, std::bind(&MissionNode::on_status, this, std::placeholders::_1));
-        result_subscriber_ = create_subscription<gp2_interfaces::msg::CheckpointResult>(
-            "checkpoint_result", 10,
-            std::bind(&MissionNode::on_result, this, std::placeholders::_1));
-        // The scan uses the sensor QoS, so it matches a robot that publishes best effort.
-        scan_subscriber_ = create_subscription<sensor_msgs::msg::LaserScan>(
-            "scan", rclcpp::SensorDataQoS{},
-            std::bind(&MissionNode::on_scan, this, std::placeholders::_1));
-        // With the stand-in robot no image ever arrives, and the reports have no objects.
-        image_subscriber_ = create_subscription<ros_gz_interfaces::msg::LogicalCameraImage>(
-            "logical_camera", rclcpp::SensorDataQoS{},
-            std::bind(&MissionNode::on_image, this, std::placeholders::_1));
     }
 
   private:
-    /** @brief Keeps the paused flag, cancels the goal on a pause, resends it on a resume. */
-    void on_status(const gp2_interfaces::msg::PatrolStatus &status);
+    /**
+     * @brief This function saves the paused flag
+     * @param status_message The patrol status from the operator.
+     */
+    void on_status(const gp2_interfaces::msg::PatrolStatus& status_message);
 
-    /** @brief Decides the result of a finished goal, reports it and moves to the next one. */
-    void on_result(const gp2_interfaces::msg::CheckpointResult &result);
+    /**
+     * @brief This function decides the result of a finished goal.
+     * @param result_message The result of the goal from the controller.
+     */
+    void on_result(const gp2_interfaces::msg::CheckpointResult& result_message);
 
-    /** @brief Keeps the latest scan. */
-    void on_scan(const sensor_msgs::msg::LaserScan &scan);
+    /**
+     * @brief This function saves the latest scan.
+     * @param scan_message The lidar scan.
+     */
+    void on_scan(const sensor_msgs::msg::LaserScan& scan_message);
 
-    /** @brief Keeps the latest logical camera image and the time it arrived. */
-    void on_image(const ros_gz_interfaces::msg::LogicalCameraImage &image);
+    /**
+     * @brief This function saves the latest logical camera image and the time it came in.
+     * @param image_message The logical camera imagee.
+     */
+    void on_image(const ros_gz_interfaces::msg::LogicalCameraImage& image_message);
 
-    /** @brief Publishes the goal of the current checkpoint. */
+    /**
+     * @brief This function publishes the goal of the current checkpoint.
+     */
     void send_goal();
 
     /**
-     * @brief Averages the finite ranges in the cone straight ahead.
-     * @return The average in meters, or NaN when there is no scan or no finite range.
+     * @brief This function averages the finite ranges in the cone straight ahead.
+     * @return The average in meters.
      */
     double average_range_ahead() const;
 
     /**
-     * @brief Decides what the average range means at one checkpoint.
-     * @param checkpoint_index Position of the checkpoint in the parameter lists.
-     * @param average_range_in_meters The cone average, which may be NaN.
-     * @return One of the InspectionReport RESULT_ constants.
+     * @brief This function decides what the average range means at one checkpoint.
+     * @param checkpoint_index The position of the checkpoint in the parameter lists.
+     * @param average_range_in_meters The average of the cone
+     * @return One of the RESULT_ constants of Report.
      */
     std::uint8_t decide_result(std::size_t checkpoint_index, double average_range_in_meters) const;
 
-    /** @return True when the model name starts with one of ignored_model_prefixes. */
-    bool is_ignored_model(const std::string &model_name) const;
+    /**
+     * @brief This function checks if a model is something that is not an object.
+     * @param model_name The name of the model from the camera.
+     * @return This will be true if the name starts with one of the ignored_model_prefixes.
+     */
+    bool is_ignored_model(const std::string& model_name) const;
 
     /**
-     * @brief Finds the objects in the latest camera image and moves them to odom with tf2.
-     * @return The objects, or an empty list when the image is missing or too old.
+     * @brief This function finds the objects in the latest camera image and moves them.
+     * @return The objects or an empty list that depends on the image..
      */
     std::vector<gp2_interfaces::msg::DetectedObject> find_objects();
 
-    /** @brief Publishes and logs the InspectionReport of the current checkpoint. */
+    /**
+     * @brief This function publishes and logs the report of the current checkpoint.
+     * @param result The result of the checkpoint
+     * @param average_range_in_meters The average of the cone.
+     */
     void publish_report(std::uint8_t result, double average_range_in_meters);
 
-    std::vector<std::int64_t> checkpoint_ids_{};
-    std::vector<std::int64_t> checkpoint_kinds_{};
-    std::vector<double> doorway_distances_in_meters_{};
-    double cone_half_angle_in_degrees_{10.0};
-    double door_tolerance_in_meters_{0.4};
-    double blocked_range_in_meters_{1.0};
-    double scan_forward_angle_in_radians_{0.0};
-    double camera_max_age_in_seconds_{1.0};
-    std::vector<std::string> ignored_model_prefixes_{};
+    std::vector<std::int64_t> checkpoint_ids_{}; // the ids of the checkpoints, in patrol order
+    std::vector<std::int64_t> checkpoint_kinds_{}; // 0 is a room, 1 is a door
+    std::vector<double> doorway_distances_in_meters_{}; // range to a closed door, in m
+    double cone_half_angle_in_degrees_{10.0}; // half of the width of the cone, in deg
+    double door_tolerance_in_meters_{0.4}; // extra range that still counts as closed, in m
+    double blocked_range_in_meters_{1.0}; // a room is blocked below this range, in m
+    double scan_forward_angle_in_radians_{0.0}; // forward direction in the lidar frame, in rad
+    double camera_max_age_in_seconds_{1.0}; // an older image will not be used, in s
+    std::vector<std::string> ignored_model_prefixes_{}; // names that start like this are not objects
 
-    bool is_configured_{false};
-    bool is_paused_{true}; // the patrol starts paused
-    bool is_goal_active_{false};
-    bool is_patrol_complete_{false};
-    bool has_received_scan_{false};
-    std::size_t current_checkpoint_index_{0};
-    sensor_msgs::msg::LaserScan latest_scan_{};
-    bool has_received_image_{false};
-    rclcpp::Time latest_image_time_{0, 0, RCL_ROS_TIME};
-    ros_gz_interfaces::msg::LogicalCameraImage latest_image_{};
+    bool is_configured_{false}; // true if the three lists have the same length
+    bool is_paused_{true}; // true between a pause and a resume, the patrol starts paused
+    bool is_goal_active_{false}; // true between a goal and its result
+    bool is_patrol_complete_{false}; // true after the last report
+    bool has_received_scan_{false}; // true after the first scan
+    bool has_received_image_{false}; // true after the first camera image
+    std::size_t current_checkpoint_index_{0}; // checkpoint being driven to, 0 to 3
+    sensor_msgs::msg::LaserScan latest_scan_{}; // the newest scan
+    ros_gz_interfaces::msg::LogicalCameraImage latest_image_{}; // the newest camera image
+    rclcpp::Time latest_image_time_{0, 0, RCL_ROS_TIME}; // when the newest camera image came in
 
-    rclcpp::Publisher<gp2_interfaces::msg::CheckpointGoal>::SharedPtr goal_publisher_;
-    rclcpp::Publisher<std_msgs::msg::Empty>::SharedPtr cancel_publisher_;
-    rclcpp::Publisher<gp2_interfaces::msg::InspectionReport>::SharedPtr report_publisher_;
-    rclcpp::Subscription<gp2_interfaces::msg::PatrolStatus>::SharedPtr status_subscriber_;
-    rclcpp::Subscription<gp2_interfaces::msg::CheckpointResult>::SharedPtr result_subscriber_;
-    rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr scan_subscriber_;
+    rclcpp::Publisher<gp2_interfaces::msg::CheckpointGoal>::SharedPtr
+        goal_publisher_;
+    rclcpp::Publisher<std_msgs::msg::Empty>::SharedPtr
+        cancel_publisher_;
+    rclcpp::Publisher<gp2_interfaces::msg::InspectionReport>::SharedPtr
+        report_publisher_;
+    rclcpp::Subscription<gp2_interfaces::msg::PatrolStatus>::SharedPtr
+        status_subscriber_;
+    rclcpp::Subscription<gp2_interfaces::msg::CheckpointResult>::SharedPtr
+        result_subscriber_;
+    rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr
+        scan_subscriber_;
     rclcpp::Subscription<ros_gz_interfaces::msg::LogicalCameraImage>::SharedPtr
         image_subscriber_;
 
-    tf2_ros::Buffer buffer_;              // keeps the transforms
-    tf2_ros::TransformListener listener_; // fills the buffer
+    tf2_ros::Buffer transform_buffer_; // keeps all the transforms
+    tf2_ros::TransformListener transform_listener_; // fills the buffer
 };
 
-} // namespace gp2_patrol
+}  // namespace gp2_patrol
