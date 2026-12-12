@@ -52,11 +52,8 @@ public:
           scan_subscriber_{create_subscription<sensor_msgs::msg::LaserScan>(
               "scan", rclcpp::SensorDataQoS(),
               std::bind(&ControllerNode::scan_callback, this, std::placeholders::_1))},
-          velocity_publisher_{stamped_cmd_vel_ ? nullptr
-              : create_publisher<geometry_msgs::msg::Twist>("cmd_vel", 10)},
-          stamped_velocity_publisher_{stamped_cmd_vel_
-              ? create_publisher<geometry_msgs::msg::TwistStamped>("cmd_vel", 10)
-              : nullptr},
+          velocity_publisher_{stamped_cmd_vel_ ? nullptr : create_publisher<geometry_msgs::msg::Twist>("cmd_vel", 10)},
+          stamped_velocity_publisher_{stamped_cmd_vel_ ? create_publisher<geometry_msgs::msg::TwistStamped>("cmd_vel", 10)  : nullptr},
           feedback_publisher_{create_publisher<gp2_interfaces::msg::CheckpointFeedback>(
               "checkpoint_feedback", 10)},
           result_publisher_{create_publisher<gp2_interfaces::msg::CheckpointResult>(

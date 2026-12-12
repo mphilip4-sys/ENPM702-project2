@@ -36,6 +36,7 @@ void ControllerNode::cancel_callback(const std_msgs::msg::Empty&) {
 
 void ControllerNode::odometry_callback(const nav_msgs::msg::Odometry& msg) {
     const auto& position = msg.pose.pose.position;
+    
     pose_ = Pose2D{position.x, position.y, yaw_from_quaternion(msg.pose.pose.orientation)};
 
     if (active_id_ && !goal_start_) {
@@ -157,7 +158,7 @@ void ControllerNode::publish_result(std::uint32_t checkpoint_id, std::uint8_t ou
     result.final_distance_m = static_cast<float>(final_distance_m);
     result_publisher_->publish(result);
 
-    
+
 }
 
 }
