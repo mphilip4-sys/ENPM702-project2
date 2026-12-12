@@ -24,3 +24,4 @@
     blocked_range_m: 1.0
 
     scan_forward_angle_rad: 3.14159265
+    stamped_cmd_vel: true
