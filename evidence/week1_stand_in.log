@@ -1,0 +1,79 @@
+---- mission ----
+[INFO] [1797044001.731495953] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044003.731946818] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044005.201973616] [mission_node]: resumed
+[INFO] [1797044005.202425393] [mission_node]: sent goal for checkpoint 1
+[INFO] [1797044005.732082405] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044007.731931340] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044009.731470869] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044011.372669493] [mission_node]: checkpoint 1 (room): clear, average 4.0 m
+[INFO] [1797044011.372749419] [mission_node]: sent goal for checkpoint 2
+[INFO] [1797044011.731067187] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044013.731080119] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044015.200901471] [mission_node]: paused: goal for checkpoint 2 cancelled
+[INFO] [1797044015.731032106] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044017.731032861] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044019.731065006] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044020.200910863] [mission_node]: resumed
+[INFO] [1797044020.201016776] [mission_node]: sent goal for checkpoint 2
+[INFO] [1797044021.731043865] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044023.731062540] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044024.972711815] [mission_node]: checkpoint 2 (room): blocked, average 0.6 m
+[INFO] [1797044024.972810022] [mission_node]: sent goal for checkpoint 3
+[INFO] [1797044025.731066340] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0
+[INFO] [1797044027.731058718] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[INFO] [1797044029.731024239] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[INFO] [1797044031.731088405] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[INFO] [1797044033.522669379] [mission_node]: checkpoint 3 (door): door closed, average 0.6 m
+[INFO] [1797044033.522790000] [mission_node]: sent goal for checkpoint 4
+[INFO] [1797044033.731022326] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0
+[INFO] [1797044035.731047152] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[INFO] [1797044037.730983840] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[INFO] [1797044039.731015879] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[INFO] [1797044041.731007255] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 1, not reached 0
+[INFO] [1797044042.122700053] [mission_node]: checkpoint 4 (door): door open, average 4.0 m
+[INFO] [1797044042.122777832] [mission_node]: patrol complete
+[INFO] [1797044043.731003049] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044045.730985960] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044047.731069817] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044049.731018708] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044051.731027722] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044053.731032844] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044055.730997269] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044057.730983567] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044059.731002031] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044061.731006161] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044063.730994858] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044065.730999751] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044067.731031280] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044069.730989426] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044071.731001364] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044073.731025566] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044075.730991427] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044077.731032670] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044079.730966668] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044081.731026778] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044083.730985087] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044085.731003038] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044087.731008686] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044089.731044960] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0
+[INFO] [1797044090.029601969] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+---- controller ----
+[INFO] [1797044005.202762836] [controller_node]: Driving to checkpoint 1
+[INFO] [1797044011.372823800] [controller_node]: Driving to checkpoint 2
+[INFO] [1797044020.201137628] [controller_node]: Driving to checkpoint 2
+[INFO] [1797044024.972900510] [controller_node]: Driving to checkpoint 3
+[INFO] [1797044033.522914570] [controller_node]: Driving to checkpoint 4
+[INFO] [1797044090.029601618] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+---- operator ----
+[INFO] [1797044005.189526324] [operator_node]: Operator requested resume
+[INFO] [1797044015.188915116] [operator_node]: Operator requested pause
+[INFO] [1797044020.188908234] [operator_node]: Operator requested resume
+[INFO] [1797044090.029588806] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+---- robot (last 15 lines) ----
+[INFO] [1797043996.184540472] [stand_in_robot_node]: stand-in robot ready at the origin, facing +x
+[INFO] [1797044008.835325584] [stand_in_robot_node]: stand-in robot near checkpoint 1
+[INFO] [1797044020.934671970] [stand_in_robot_node]: stand-in robot near checkpoint 2
+[INFO] [1797044029.534622943] [stand_in_robot_node]: stand-in robot near checkpoint 3
+[INFO] [1797044038.084645340] [stand_in_robot_node]: stand-in robot near checkpoint 4
+[INFO] [1797044090.045036231] [rclcpp]: signal_handler(SIGINT/SIGTERM)

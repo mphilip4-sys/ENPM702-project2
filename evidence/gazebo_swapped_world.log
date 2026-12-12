@@ -1,0 +1,248 @@
+[INFO] [launch]: All log files can be found below /home/austin/.ros/log/2026-12-11-22-08-04-096363-austin-yoga-21864
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Spawning ROSbot
+ 	Namespace: ''
+ 	Initial pose: (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+[INFO] [parameter_bridge-1]: process started with pid [21874]
+[INFO] [gazebo-2]: process started with pid [21875]
+[INFO] [bash-3]: process started with pid [21876]
+[INFO] [bash-3]: process has finished cleanly [pid 21876]
+[INFO] [parameter_bridge-4]: process started with pid [21877]
+[INFO] [create-5]: process started with pid [21879]
+[INFO] [parameter_bridge-6]: process started with pid [21880]
+[INFO] [parameter_bridge-7]: process started with pid [21882]
+[INFO] [bash-8]: process started with pid [21883]
+[INFO] [bash-8]: process has finished cleanly [pid 21883]
+[INFO] [robot_state_publisher-9]: process started with pid [21884]
+[INFO] [spawner-10]: process started with pid [21885]
+[INFO] [ekf_node-11]: process started with pid [21886]
+[INFO] [scan_to_scan_filter_chain-12]: process started with pid [21887]
+[INFO] [create-13]: process started with pid [21888]
+[INFO] [static_transform_publisher-14]: process started with pid [21890]
+[INFO] [parameter_bridge-15]: process started with pid [21891]
+[INFO] [patrol_status_exe-16]: process started with pid [21892]
+[INFO] [checkpoint_frames_exe-17]: process started with pid [21893]
+[INFO] [controller_exe-18]: process started with pid [21898]
+[INFO] [mission_exe-19]: process started with pid [21899]
+[INFO] [operator_exe-20]: process started with pid [21902]
+[robot_state_publisher-9] [0m[INFO] [1797044884.725785676] [robot_state_publisher]: Robot initialized[0m
+[create-5] [0m[INFO] [1797044884.751239179] [ros_gz_sim]: Requesting list of world names.[0m
+[static_transform_publisher-14] [0m[INFO] [1797044884.754176439] [logical_camera_frame]: Spinning until stopped - publishing transform
+[static_transform_publisher-14] translation: ('0.120000', '0.000000', '0.200000')
+[static_transform_publisher-14] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-14] from 'base_link' to 'logical_camera_link'[0m
+[checkpoint_frames_exe-17] [0m[INFO] [1797044884.783822508] [checkpoint_frames_node]: Created checkpoint_1[0m
+[checkpoint_frames_exe-17] [0m[INFO] [1797044884.784432109] [checkpoint_frames_node]: Created checkpoint_2[0m
+[checkpoint_frames_exe-17] [0m[INFO] [1797044884.784450010] [checkpoint_frames_node]: Created checkpoint_3[0m
+[checkpoint_frames_exe-17] [0m[INFO] [1797044884.784453816] [checkpoint_frames_node]: Created checkpoint_4[0m
+[parameter_bridge-15] [0m[INFO] [1797044884.794069175] [patrol_cam_bridge]: Creating GZ->ROS Bridge: [patrol_cam/image (gz.msgs.Image) -> patrol_cam/image (sensor_msgs/msg/Image)] (Lazy 0)[0m
+[parameter_bridge-15] [0m[INFO] [1797044884.797683886] [patrol_cam_bridge]: Creating GZ->ROS Bridge: [patrol_cam/camera_info (gz.msgs.CameraInfo) -> patrol_cam/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)[0m
+[parameter_bridge-15] [0m[INFO] [1797044884.799307685] [patrol_cam_bridge]: Creating GZ->ROS Bridge: [logical_camera (gz.msgs.LogicalCameraImage) -> logical_camera (ros_gz_interfaces/msg/LogicalCameraImage)] (Lazy 0)[0m
+[create-13] [0m[INFO] [1797044884.802111600] [spawn_logical_camera_rig]: Requesting list of world names.[0m
+[ekf_node-11] [0m[INFO] [1797044884.802366149] [ekf]: Waiting for clock to start...[0m
+[spawner-10] [0m[INFO] [1797044885.061420485] [spawner_differential_drive_controller]: waiting for service /controller_manager/list_controllers to become available...[0m
+[create-13] [0m[INFO] [1797044885.544658457] [spawn_logical_camera_rig]: Entity creation successful.[0m
+[create-5] [0m[INFO] [1797044885.546470482] [ros_gz_sim]: Waiting messages on topic [robot_description].[0m
+[create-5] [0m[INFO] [1797044885.558367809] [ros_gz_sim]: Entity creation successful.[0m
+[INFO] [create-13]: process has finished cleanly [pid 21888]
+[INFO] [create-5]: process has finished cleanly [pid 21879]
+[parameter_bridge-1] [0m[INFO] [1797044885.754154551] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)[0m
+[parameter_bridge-7] [0m[INFO] [1797044885.773141648] [oak_CAM11_gz_bridge]: Creating GZ->ROS Bridge: [/oak/camera_info (gz.msgs.CameraInfo) -> /oak/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)[0m
+[parameter_bridge-7] [0m[INFO] [1797044885.776220915] [oak_CAM11_gz_bridge]: Creating GZ->ROS Bridge: [/oak/rgb/color (gz.msgs.Image) -> /oak/rgb/color (sensor_msgs/msg/Image)] (Lazy 1)[0m
+[parameter_bridge-7] [0m[INFO] [1797044885.777682632] [oak_CAM11_gz_bridge]: Creating GZ->ROS Bridge: [/oak/stereo/camera_info (gz.msgs.CameraInfo) -> /oak/stereo/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)[0m
+[parameter_bridge-7] [0m[INFO] [1797044885.778554898] [oak_CAM11_gz_bridge]: Creating GZ->ROS Bridge: [/oak/stereo/depth (gz.msgs.Image) -> /oak/stereo/depth (sensor_msgs/msg/Image)] (Lazy 1)[0m
+[parameter_bridge-7] [0m[INFO] [1797044885.779339186] [oak_CAM11_gz_bridge]: Creating GZ->ROS Bridge: [/oak/stereo/depth/points (gz.msgs.PointCloudPacked) -> /oak/stereo/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)[0m
+[parameter_bridge-4] [0m[INFO] [1797044885.782078530] [rosbot_gz_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)[0m
+[parameter_bridge-6] [0m[INFO] [1797044885.813884649] [LDR02_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 1)[0m
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="logical_camera_rig"]/link[@name="link"]/sensor[@name="logical_camera"]/gz_frame_id:/home/austin/ros2_ws/install/gp2_bringup/share/gp2_bringup/models/logical_camera_rig.sdf:L30]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="fl_range"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="fr_range"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="rl_range"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="rr_range"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_color"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_depth"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_depth"]/depth_camera:<urdf-string>:L0]: XML Element[depth_camera], child of element[sensor], not defined in SDF. Copying[depth_camera] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [0m[INFO] [1797044887.013152031] [gz_ros_control]: Loading controller_manager[0m
+[gazebo-2] [0m[INFO] [1797044887.022578739] [controller_manager]: Using ROS clock for triggering controller manager cycles.[0m
+[gazebo-2] [33m[WARN] [1797044887.022607835] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..[0m
+[gazebo-2] [0m[INFO] [1797044887.027030515] [controller_manager]: Subscribing to '/robot_description' topic for robot description.[0m
+[gazebo-2] [33m[WARN] [1797044887.027083700] [gz_ros_control]: Waiting RM to load and initialize hardware...[0m
+[gazebo-2] [33m[WARN] [1797044888.027238151] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization[0m
+[gazebo-2] [0m[INFO] [1797044888.194138390] [controller_manager]: Received robot description from topic.[0m
+[gazebo-2] [0m[INFO] [1797044888.194234016] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.[0m
+[gazebo-2] [0m[INFO] [1797044888.199235327] [gz_ros_control]: The position_proportional_gain has been set to: 0.1[0m
+[gazebo-2] [0m[INFO] [1797044888.199319385] [gz_ros_control]: Loading joint: fl_wheel_joint[0m
+[gazebo-2] [0m[INFO] [1797044888.199328501] [gz_ros_control]: 	State:[0m
+[gazebo-2] [0m[INFO] [1797044888.199335254] [gz_ros_control]: 		 position[0m
+[gazebo-2] [0m[INFO] [1797044888.199340209] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199349314] [gz_ros_control]: 	Command:[0m
+[gazebo-2] [0m[INFO] [1797044888.199353083] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199368711] [gz_ros_control]: Loading joint: fr_wheel_joint[0m
+[gazebo-2] [0m[INFO] [1797044888.199372399] [gz_ros_control]: 	State:[0m
+[gazebo-2] [0m[INFO] [1797044888.199375263] [gz_ros_control]: 		 position[0m
+[gazebo-2] [0m[INFO] [1797044888.199378871] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199382278] [gz_ros_control]: 	Command:[0m
+[gazebo-2] [0m[INFO] [1797044888.199385133] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199395353] [gz_ros_control]: Loading joint: rl_wheel_joint[0m
+[gazebo-2] [0m[INFO] [1797044888.199398660] [gz_ros_control]: 	State:[0m
+[gazebo-2] [0m[INFO] [1797044888.199401936] [gz_ros_control]: 		 position[0m
+[gazebo-2] [0m[INFO] [1797044888.199405675] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199409021] [gz_ros_control]: 	Command:[0m
+[gazebo-2] [0m[INFO] [1797044888.199411876] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199420117] [gz_ros_control]: Loading joint: rr_wheel_joint[0m
+[gazebo-2] [0m[INFO] [1797044888.199423292] [gz_ros_control]: 	State:[0m
+[gazebo-2] [0m[INFO] [1797044888.199426026] [gz_ros_control]: 		 position[0m
+[gazebo-2] [0m[INFO] [1797044888.199431694] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199434508] [gz_ros_control]: 	Command:[0m
+[gazebo-2] [0m[INFO] [1797044888.199437151] [gz_ros_control]: 		 velocity[0m
+[gazebo-2] [0m[INFO] [1797044888.199508044] [gz_ros_control]: Loading sensor: imu[0m
+[gazebo-2] [0m[INFO] [1797044888.199513923] [gz_ros_control]: 	State:[0m
+[gazebo-2] [0m[INFO] [1797044888.199523903] [gz_ros_control]: 		 orientation.x[0m
+[gazebo-2] [0m[INFO] [1797044888.199530908] [gz_ros_control]: 		 orientation.y[0m
+[gazebo-2] [0m[INFO] [1797044888.199540184] [gz_ros_control]: 		 orientation.z[0m
+[gazebo-2] [0m[INFO] [1797044888.199543269] [gz_ros_control]: 		 orientation.w[0m
+[gazebo-2] [0m[INFO] [1797044888.199546847] [gz_ros_control]: 		 angular_velocity.x[0m
+[gazebo-2] [0m[INFO] [1797044888.199550475] [gz_ros_control]: 		 angular_velocity.y[0m
+[gazebo-2] [0m[INFO] [1797044888.199553611] [gz_ros_control]: 		 angular_velocity.z[0m
+[gazebo-2] [0m[INFO] [1797044888.199557229] [gz_ros_control]: 		 linear_acceleration.x[0m
+[gazebo-2] [0m[INFO] [1797044888.199560254] [gz_ros_control]: 		 linear_acceleration.y[0m
+[gazebo-2] [0m[INFO] [1797044888.199565239] [gz_ros_control]: 		 linear_acceleration.z[0m
+[gazebo-2] [0m[INFO] [1797044888.199692100] [controller_manager]: Initialize hardware 'rosbot_system' [0m
+[gazebo-2] [33m[WARN] [1797044888.199707084] [controller_manager.hardware_component.system.rosbot_system]: Executor is not available during hardware component initialization for 'rosbot_system'. Skipping node creation![0m
+[gazebo-2] [0m[INFO] [1797044888.199779655] [controller_manager]: Successful initialization of hardware 'rosbot_system'[0m
+[gazebo-2] [0m[INFO] [1797044888.199938646] [controller_manager]: Activating component 'rosbot_system'.[0m
+[gazebo-2] [0m[INFO] [1797044888.199949721] [resource_manager]: 'configure' hardware 'rosbot_system' [0m
+[gazebo-2] [0m[INFO] [1797044888.199954746] [gz_ros_control]: System Successfully configured![0m
+[gazebo-2] [0m[INFO] [1797044888.199959108] [resource_manager]: Successful 'configure' of hardware 'rosbot_system'[0m
+[gazebo-2] [0m[INFO] [1797044888.199968585] [resource_manager]: 'activate' hardware 'rosbot_system' [0m
+[gazebo-2] [0m[INFO] [1797044888.200016473] [resource_manager]: Successful 'activate' of hardware 'rosbot_system'[0m
+[gazebo-2] [33m[WARN] [1797044888.200103838] [controller_manager]: Component 'rosbot_system' does not have read or write statistics initialized, skipping registration.[0m
+[gazebo-2] [0m[INFO] [1797044888.200110431] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...[0m
+[gazebo-2] [0m[INFO] [1797044888.316498974] [controller_manager]: Loading controller : 'differential_drive_controller' of type 'diff_drive_controller/DiffDriveController'[0m
+[gazebo-2] [0m[INFO] [1797044888.316570289] [controller_manager]: Loading controller 'differential_drive_controller'[0m
+[gazebo-2] [33m[WARN] [1797044888.320472281] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.[0m
+[gazebo-2] [0m[INFO] [1797044888.320502783] [controller_manager]: Controller 'differential_drive_controller' node arguments: --ros-args --params-file /tmp/rosbot_controller_.yaml --ros-args --remap differential_drive_controller/cmd_vel:=cmd_vel --remap differential_drive_controller/odom:=odometry/wheels --remap differential_drive_controller/transition_event:=_differential_drive_controller/transition_event --remap imu_broadcaster/imu:=imu/data --remap imu_broadcaster/transition_event:=_imu_broadcaster/transition_event --remap joint_state_broadcaster/transition_event:=_joint_state_broadcaster/transition_event --remap mecanum_drive_controller/cmd_vel:=cmd_vel --remap mecanum_drive_controller/odom:=odometry/wheels --remap mecanum_drive_controller/transition_event:=_mecanum_drive_controller/transition_event --remap /diagnostics:=diagnostics --remap /tf:=tf --remap /tf_static:=tf_static -p use_sim_time:=true --param use_sim_time:=true [0m
+[mission_exe-19] [0m[INFO] [1797044888.332009187] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[spawner-10] [0m[INFO] [1797044888.335703949] [spawner_differential_drive_controller]: [94mLoaded [1mdifferential_drive_controller[0m[0m
+[gazebo-2] [0m[INFO] [1797044888.337299044] [controller_manager]: Configuring controller: 'differential_drive_controller'[0m
+[gazebo-2] [0m[INFO] [1797044888.347119029] [controller_manager]: Activating controllers: [ differential_drive_controller ][0m
+[gazebo-2] [33m[WARN] [1797044889.073874813] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.004 s).[0m
+[gazebo-2] [0m[INFO] [1797044889.156516208] [gz_ros_control]: IMU imu has a topic name: imu/data_raw[0m
+[gazebo-2] [0m[INFO] [1797044889.156883306] [controller_manager]: Successfully switched controllers![0m
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="fl_range"]/gz_frame_id:<data-string>:L122]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="fr_range"]/gz_frame_id:<data-string>:L150]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="rl_range"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="rr_range"]/gz_frame_id:<data-string>:L206]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_color"]/gz_frame_id:<data-string>:L225]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_depth"]/gz_frame_id:<data-string>:L246]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="oak_depth"]/depth_camera:<data-string>:L247]: XML Element[depth_camera], child of element[sensor], not defined in SDF. Copying[depth_camera] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L285]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="rosbot"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L354]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="logical_camera_rig"]/link[@name="link"]/sensor[@name="logical_camera"]/gz_frame_id:<data-string>:L26]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[spawner-10] [0m[INFO] [1797044889.460941331] [spawner_differential_drive_controller]: [92mConfigured and activated [1mdifferential_drive_controller[0m[0m
+[gazebo-2] [0m[INFO] [1797044889.461814151] [controller_manager]: Loading controller : 'imu_broadcaster' of type 'imu_sensor_broadcaster/IMUSensorBroadcaster'[0m
+[gazebo-2] [0m[INFO] [1797044889.461850712] [controller_manager]: Loading controller 'imu_broadcaster'[0m
+[gazebo-2] [33m[WARN] [1797044889.464688866] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.[0m
+[gazebo-2] [0m[INFO] [1797044889.464723809] [controller_manager]: Controller 'imu_broadcaster' node arguments: --ros-args --params-file /tmp/rosbot_controller_.yaml --ros-args --remap differential_drive_controller/cmd_vel:=cmd_vel --remap differential_drive_controller/odom:=odometry/wheels --remap differential_drive_controller/transition_event:=_differential_drive_controller/transition_event --remap imu_broadcaster/imu:=imu/data --remap imu_broadcaster/transition_event:=_imu_broadcaster/transition_event --remap joint_state_broadcaster/transition_event:=_joint_state_broadcaster/transition_event --remap mecanum_drive_controller/cmd_vel:=cmd_vel --remap mecanum_drive_controller/odom:=odometry/wheels --remap mecanum_drive_controller/transition_event:=_mecanum_drive_controller/transition_event --remap /diagnostics:=diagnostics --remap /tf:=tf --remap /tf_static:=tf_static -p use_sim_time:=true --param use_sim_time:=true [0m
+[spawner-10] [0m[INFO] [1797044889.485706409] [spawner_differential_drive_controller]: [94mLoaded [1mimu_broadcaster[0m[0m
+[gazebo-2] [0m[INFO] [1797044889.486090134] [controller_manager]: Configuring controller: 'imu_broadcaster'[0m
+[gazebo-2] [0m[INFO] [1797044889.497086504] [controller_manager]: Activating controllers: [ imu_broadcaster ][0m
+[gazebo-2] [0m[INFO] [1797044889.508102837] [controller_manager]: Successfully switched controllers![0m
+[spawner-10] [0m[INFO] [1797044889.521358227] [spawner_differential_drive_controller]: [92mConfigured and activated [1mimu_broadcaster[0m[0m
+[gazebo-2] [0m[INFO] [1797044889.522109101] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'[0m
+[gazebo-2] [0m[INFO] [1797044889.522182020] [controller_manager]: Loading controller 'joint_state_broadcaster'[0m
+[gazebo-2] [33m[WARN] [1797044889.525875956] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.[0m
+[gazebo-2] [0m[INFO] [1797044889.525907342] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/rosbot_controller_.yaml --ros-args --remap differential_drive_controller/cmd_vel:=cmd_vel --remap differential_drive_controller/odom:=odometry/wheels --remap differential_drive_controller/transition_event:=_differential_drive_controller/transition_event --remap imu_broadcaster/imu:=imu/data --remap imu_broadcaster/transition_event:=_imu_broadcaster/transition_event --remap joint_state_broadcaster/transition_event:=_joint_state_broadcaster/transition_event --remap mecanum_drive_controller/cmd_vel:=cmd_vel --remap mecanum_drive_controller/odom:=odometry/wheels --remap mecanum_drive_controller/transition_event:=_mecanum_drive_controller/transition_event --remap /diagnostics:=diagnostics --remap /tf:=tf --remap /tf_static:=tf_static -p use_sim_time:=true --param use_sim_time:=true [0m
+[spawner-10] [0m[INFO] [1797044889.546769181] [spawner_differential_drive_controller]: [94mLoaded [1mjoint_state_broadcaster[0m[0m
+[gazebo-2] [0m[INFO] [1797044889.547244251] [controller_manager]: Configuring controller: 'joint_state_broadcaster'[0m
+[gazebo-2] [0m[INFO] [1797044889.547375833] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published[0m
+[gazebo-2] [0m[INFO] [1797044889.557116350] [controller_manager]: Activating controllers: [ joint_state_broadcaster ][0m
+[gazebo-2] [0m[INFO] [1797044889.568072614] [controller_manager]: Successfully switched controllers![0m
+[spawner-10] [0m[INFO] [1797044889.581468316] [spawner_differential_drive_controller]: [92mConfigured and activated [1mjoint_state_broadcaster[0m[0m
+[INFO] [spawner-10]: process has finished cleanly [pid 21885]
+[gazebo-2] [33m[WARN] [1797044889.940396371] [differential_drive_controller]: Velocity command timed out. Braking.[0m
+[mission_exe-19] [0m[INFO] [1797044890.331948858] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044892.331938113] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044894.331945631] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[operator_exe-20] [0m[INFO] [1797044894.492119181] [operator_node]: Operator requested resume[0m
+[mission_exe-19] [0m[INFO] [1797044894.796437847] [mission_node]: resumed[0m
+[mission_exe-19] [0m[INFO] [1797044894.796602060] [mission_node]: sent goal for checkpoint 1[0m
+[controller_exe-18] [0m[INFO] [1797044894.796670423] [controller_node]: Driving to checkpoint 1[0m
+[mission_exe-19] [0m[INFO] [1797044896.331939796] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044898.331965221] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044900.331999840] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044902.331988766] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044904.331957901] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[operator_exe-20] [0m[INFO] [1797044904.492044968] [operator_node]: Operator requested pause[0m
+[mission_exe-19] [0m[INFO] [1797044904.796550663] [mission_node]: paused: goal for checkpoint 1 cancelled[0m
+[gazebo-2] [33m[WARN] [1797044905.300046661] [differential_drive_controller]: Velocity command timed out. Braking.[0m
+[mission_exe-19] [0m[INFO] [1797044906.332086931] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044908.331965566] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[operator_exe-20] [0m[INFO] [1797044909.492045919] [operator_node]: Operator requested resume[0m
+[mission_exe-19] [0m[INFO] [1797044909.796485361] [mission_node]: resumed[0m
+[mission_exe-19] [0m[INFO] [1797044909.796605543] [mission_node]: sent goal for checkpoint 1[0m
+[controller_exe-18] [0m[INFO] [1797044909.796677753] [controller_node]: Driving to checkpoint 1[0m
+[mission_exe-19] [0m[INFO] [1797044910.331966065] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044912.331995472] [patrol_log_node]: patrol log: clear 0, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044912.735832942] [mission_node]: checkpoint 1 (room): clear, average 12.0 m[0m
+[mission_exe-19] [0m[INFO] [1797044912.735908266] [mission_node]: sent goal for checkpoint 2[0m
+[controller_exe-18] [0m[INFO] [1797044912.735970188] [controller_node]: Driving to checkpoint 2[0m
+[mission_exe-19] [0m[INFO] [1797044914.332010122] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044916.331972476] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044918.331991282] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044920.332013712] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044922.331990437] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044924.332023050] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044926.332054137] [patrol_log_node]: patrol log: clear 1, blocked 0, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044926.585954868] [mission_node]: checkpoint 2 (room): blocked, average 0.6 m[0m
+[mission_exe-19] [0m[INFO] [1797044926.586005530] [mission_node]: checkpoint 2 objects: crate (9.50, -2.40)[0m
+[mission_exe-19] [0m[INFO] [1797044926.586050631] [mission_node]: sent goal for checkpoint 3[0m
+[controller_exe-18] [0m[INFO] [1797044926.586105892] [controller_node]: Driving to checkpoint 3[0m
+[mission_exe-19] [0m[INFO] [1797044928.332134474] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044930.331969553] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044932.332058653] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044934.332007663] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044936.331992309] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044938.135796105] [mission_node]: checkpoint 3 (door): door open, average 6.6 m[0m
+[mission_exe-19] [0m[INFO] [1797044938.135893986] [mission_node]: sent goal for checkpoint 4[0m
+[controller_exe-18] [0m[INFO] [1797044938.135959787] [controller_node]: Driving to checkpoint 4[0m
+[mission_exe-19] [0m[INFO] [1797044938.331998999] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 0, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044940.331956126] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044942.332064738] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044944.332050696] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044946.331952865] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044948.332055625] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044950.331975857] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044952.331944852] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044954.331949567] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044956.331946568] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044958.331929969] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044960.331950230] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044961.585828209] [mission_node]: checkpoint 4 (door): door closed, average 1.5 m[0m
+[mission_exe-19] [0m[INFO] [1797044961.585876778] [mission_node]: checkpoint 4 objects: spill (3.60, 1.30)[0m
+[mission_exe-19] [0m[INFO] [1797044961.585883273] [mission_node]: patrol complete[0m
+[gazebo-2] [33m[WARN] [1797044962.096111666] [differential_drive_controller]: Velocity command timed out. Braking.[0m
+[mission_exe-19] [0m[INFO] [1797044962.331952590] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 0, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044964.331948699] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044966.331954775] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044968.331956996] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044970.331994703] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044972.331945139] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044974.331953851] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044976.331946358] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044978.331948598] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044980.332048470] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044982.331981638] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044984.331951792] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044986.331957798] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044988.332010260] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044990.331971292] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044992.332006583] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044994.331984589] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044996.332086347] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797044998.331977384] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797045000.332053877] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797045002.331970619] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
+[mission_exe-19] [0m[INFO] [1797045004.331968166] [patrol_log_node]: patrol log: clear 1, blocked 1, door open 1, door closed 1, not reached 0[0m
