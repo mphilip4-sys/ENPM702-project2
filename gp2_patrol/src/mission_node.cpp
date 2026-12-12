@@ -10,7 +10,14 @@
 #include <iomanip>
 #include <limits>
 #include <numbers>
+#include <sstream>
 #include <string>
+#include <vector>
+
+#include <geometry_msgs/msg/point_stamped.hpp>
+#include <tf2/exceptions.h>
+#include <tf2/time.h>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 
 #include "gp2_patrol/geometry.hpp"
 
@@ -104,6 +111,12 @@ void MissionNode::on_scan(const sensor_msgs::msg::LaserScan &scan) {
     has_received_scan_ = true;
 }
 
+void MissionNode::on_image(const ros_gz_interfaces::msg::LogicalCameraImage &image) {
+    latest_image_ = image;
+    latest_image_time_ = now();
+    has_received_image_ = true;
+}
+
 void MissionNode::send_goal() {
     if (!is_configured_ || is_goal_active_ || is_patrol_complete_) {
         return;
@@ -169,6 +182,53 @@ std::uint8_t MissionNode::decide_result(std::size_t checkpoint_index,
     return gp2_interfaces::msg::InspectionReport::RESULT_CLEAR;
 }
 
+bool MissionNode::is_ignored_model(const std::string &model_name) const {
+    for (const std::string &prefix : ignored_model_prefixes_) {
+        if (model_name.starts_with(prefix)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::vector<gp2_interfaces::msg::DetectedObject> MissionNode::find_objects() {
+    std::vector<gp2_interfaces::msg::DetectedObject> objects{};
+    if (!has_received_image_) {
+        return objects; // no camera, as with the stand-in robot
+    }
+    // An old image shows where the robot was, not where it is.
+    const double image_age_in_seconds{(now() - latest_image_time_).seconds()};
+    if (image_age_in_seconds > camera_max_age_in_seconds_) {
+        RCLCPP_WARN_STREAM(get_logger(), "camera image is " << image_age_in_seconds
+                                                            << " s old: no objects reported");
+        return objects;
+    }
+
+    for (const auto &model : latest_image_.model) {
+        if (is_ignored_model(model.name)) {
+            continue;
+        }
+        // The pose is in the camera frame. A stamp of zero asks tf2 for the latest transform,
+        // and the robot is stopped at the checkpoint, so that is the robot's pose now.
+        geometry_msgs::msg::PointStamped in_camera{};
+        in_camera.header.frame_id = latest_image_.header.frame_id.empty()
+                                        ? "logical_camera_link"
+                                        : latest_image_.header.frame_id;
+        in_camera.point = model.pose.position;
+        try {
+            const auto in_odom{buffer_.transform(in_camera, "odom", tf2::durationFromSec(0.1))};
+            gp2_interfaces::msg::DetectedObject object{};
+            object.name = model.name;
+            object.position = in_odom.point;
+            objects.push_back(object);
+        } catch (const tf2::TransformException &error) {
+            RCLCPP_WARN_STREAM(get_logger(), "object " << model.name
+                                                       << " dropped: " << error.what());
+        }
+    }
+    return objects;
+}
+
 void MissionNode::publish_report(std::uint8_t result, double average_range_in_meters) {
     const bool has_range{std::isfinite(average_range_in_meters)};
 
@@ -178,6 +238,10 @@ void MissionNode::publish_report(std::uint8_t result, double average_range_in_me
         static_cast<std::uint32_t>(checkpoint_ids_[current_checkpoint_index_]);
     report.result = result;
     report.range_m = has_range ? static_cast<float>(average_range_in_meters) : 0.0F;
+    // A checkpoint the robot did not reach has no objects to report.
+    if (result != gp2_interfaces::msg::InspectionReport::RESULT_NOT_REACHED) {
+        report.objects = find_objects();
+    }
     report_publisher_->publish(report);
 
     const bool is_door{checkpoint_kinds_[current_checkpoint_index_] == door_kind};
@@ -196,6 +260,17 @@ void MissionNode::publish_report(std::uint8_t result, double average_range_in_me
                                                        << (is_door ? "door" : "room") << "): "
                                                        << result_name(result)
                                                        << ", no finite range");
+    }
+
+    if (!report.objects.empty()) {
+        std::ostringstream object_list{};
+        object_list << std::fixed << std::setprecision(2);
+        for (const auto &object : report.objects) {
+            object_list << " " << object.name << " (" << object.position.x << ", "
+                        << object.position.y << ")";
+        }
+        RCLCPP_INFO_STREAM(get_logger(), "checkpoint " << report.checkpoint_id
+                                                       << " objects:" << object_list.str());
     }
 }
 
