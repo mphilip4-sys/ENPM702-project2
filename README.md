@@ -16,6 +16,9 @@ ROSbot that travels to four checkpoints and performs inspections.
 Melvin Philip - ChatGPT was used to understand node communication,debuuging the code, identify parameter mismatches, and improve code formatting and consistency. It also provided implementation guidance and assistance with terminal commands for building and testing the packages.
 
 Mubarek Mohammed - ChatGPT was used to understand errors while running controller node and ros2 launch gp2 sim file. Initial build found duplicate package names from ENPM702-fall-2026 repo and gp2 repo. I added COLCON_IGNORE file in local ENPM702_fall-2026 to complete the build. During debugging I ran ros2 daemon stop due to executable no found and that crashed my gazebo. Utilized Gemini to troubleshoot the issue.
+
+Austin Crawley - Claude and ChatGPT was used to help me understand node communication, debugging code, identify how to more efficiently work with ROS without it crashing, and understand the theory behind what makes an executable run without crashing. I had a particular issue with mission_node with multiple crashes initially which ChatGPT helped me identify. I also used AI to help me work in the terminal as I struggle with working in the terminal without seeing the code in VStudio. I also initially missed a compile fail which propogated into later issues that I needed help Identifying. 
+
 ## Part A Implementation
 
 ### R1: Interfaces
@@ -80,6 +83,7 @@ The values used in Gazebo are as followed:
 - blocked_range_m is 1.0
 - cone_half_angle_deg is 10.0
 - scan_forward_angle_rad is 3.14159265
+
 These values were measured:
 - door is 1.5 m
 - open door is 6.6 m
